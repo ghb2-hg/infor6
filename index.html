@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Експедиція Кіберсвітом 🚀 — Інформатика 6 клас</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #7C3AED;
+      --cyan: #06B6D4;
+      --orange: #F97316;
+      --emerald: #10B981;
+      --bg-dark: #090D1F;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: #F8FAFC;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(249, 115, 22, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.18) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Nunito', 'Inter', sans-serif;
+    }
+
+    /* Animated Starfield Background Canvas */
+    #starsCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Glassmorphism Cards */
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-light {
+      background: rgba(30, 41, 59, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Draggable Item Styles */
+    .drag-card {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      cursor: grab;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .drag-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);
+      border-color: rgba(6, 182, 212, 0.7);
+    }
+
+    .drag-card:active {
+      cursor: grabbing;
+      transform: scale(0.98);
+    }
+
+    .drag-card.selected {
+      border-color: #F97316 !important;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(124, 58, 237, 0.32)) !important;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.45), 0 10px 25px rgba(249, 115, 22, 0.3) !important;
+      transform: scale(1.03);
+    }
+
+    .drag-card.error-shake {
+      animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      border-color: #EF4444 !important;
+      background: rgba(239, 68, 68, 0.28) !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.4) !important;
+    }
+
+    /* Drop Zone Styles */
+    .drop-zone {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .drop-zone.drag-over,
+    .drop-zone.ready-target:hover {
+      border-color: #06B6D4 !important;
+      background: rgba(6, 182, 212, 0.16) !important;
+      transform: scale(1.01);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
+    }
+
+    .drop-zone.ready-target {
+      border-style: dashed !important;
+      border-color: rgba(249, 115, 22, 0.7) !important;
+      animation: pulseBorder 1.6s infinite;
+    }
+
+    .drop-zone.success-flash {
+      animation: successPop 0.45s ease;
+    }
+
+    /* Keyframe Animations */
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-3px, 0, 0); }
+      20%, 80% { transform: translate3d(5px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      40%, 60% { transform: translate3d(6px, 0, 0); }
+    }
+
+    @keyframes successPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.025); box-shadow: 0 0 25px rgba(16, 185, 129, 0.55); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.08); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    /* Touch Drag Ghost */
+    #touchGhost {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0.92;
+      transform: translate(-50%, -50%) scale(1.04);
+      max-width: 260px;
+      display: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(124, 58, 237, 0.6);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <!-- Background Animated Stars -->
+  <canvas id="starsCanvas"></canvas>
+  <!-- Victory Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+  <!-- Floating Touch Drag Ghost -->
+  <div id="touchGhost" class="rounded-2xl border-2 border-cyan-400 bg-slate-900/95 px-4 py-3 text-sm font-semibold text-white shadow-2xl"></div>
+
+  <!-- STICKY TOP HEADER (Hidden on Start Screen) -->
+  <header id="gameHeader" class="sticky top-0 z-40 hidden w-full border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-3 py-2.5 sm:px-5">
+      <!-- Top Row: Controls & Stats -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Map Button & Progress Text -->
+        <div class="flex items-center gap-2">
+          <button id="btnBackToMap" type="button" class="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/15 active:scale-95 sm:text-sm">
+            <span>🗺️</span>
+            <span class="hidden sm:inline">Карта</span>
+          </button>
+          <div class="flex flex-col leading-tight">
+            <span id="headerLevelLabel" class="font-display text-xs font-extrabold text-cyan-300 sm:text-sm">Рівень 1 з 5</span>
+            <span id="headerTaskLabel" class="text-[11px] text-slate-300 sm:text-xs">Завдання 1 з 3</span>
+          </div>
+        </div>
+
+        <!-- Timer -->
+        <div id="timerBadge" class="flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 font-mono text-sm font-extrabold text-cyan-200 transition sm:text-base">
+          <span>⏱️</span>
+          <span id="timerText">35:00</span>
+        </div>
+
+        <!-- Score, Combo & Mute -->
+        <div class="flex items-center gap-2">
+          <div id="comboBadge" class="hidden items-center gap-1 rounded-xl border border-orange-400/50 bg-orange-500/20 px-2.5 py-1 text-xs font-black text-orange-300 sm:text-sm">
+            <span>🔥</span>
+            <span id="comboText">x2</span>
+          </div>
+          <div class="flex items-center gap-1 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-extrabold text-emerald-300 sm:text-sm">
+            <span>⭐</span>
+            <span id="scoreText">0</span>
+          </div>
+          <button id="btnMute" type="button" title="Увімкнути/вимкнути звук" class="flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-base transition hover:bg-white/15 active:scale-95 sm:h-9 sm:w-9">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800/90">
+        <div id="globalProgressBar" class="h-full rounded-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col px-3 py-5 sm:px-6 sm:py-8">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screenStart" class="fade-in mx-auto flex w-full max-w-3xl flex-col items-center justify-center py-4 sm:py-8">
+      <!-- Floating Rocket Emblem -->
+      <div class="float-slow mb-4 flex h-20 w-20 items-center justify-center rounded-3xl border border-violet-400/40 bg-gradient-to-br from-violet-600/80 via-cyan-500/60 to-orange-500/70 text-5xl shadow-2xl shadow-violet-600/30 sm:h-24 sm:w-24 sm:text-6xl">
+        🚀
+      </div>
+
+      <h1 class="font-display bg-gradient-to-r from-violet-300 via-cyan-200 to-orange-300 bg-clip-text text-center text-3xl font-black tracking-tight text-transparent sm:text-5xl">
+        Експедиція Кіберсвітом
+      </h1>
+      <p class="mt-2 text-center text-sm font-semibold text-cyan-200/90 sm:text-lg">
+        Інформатика • 6 клас • Повторення за І семестр
+      </p>
+
+      <!-- 5 Planets Preview Strip -->
+      <div class="mt-6 grid w-full grid-cols-2 gap-2.5 sm:grid-cols-5 sm:gap-3">
+        <div class="glass-light flex flex-col items-center rounded-2xl p-3 text-center">
+          <span class="text-2xl sm:text-3xl">💻</span>
+          <span class="mt-1.5 text-[11px] font-bold text-violet-300">Планета 1</span>
+          <span class="text-xs font-extrabold text-white">Пристрої</span>
+        </div>
+        <div class="glass-light flex flex-col items-center rounded-2xl p-3 text-center">
+          <span class="text-2xl sm:text-3xl">☁️</span>
+          <span class="mt-1.5 text-[11px] font-bold text-cyan-300">Планета 2</span>
+          <span class="text-xs font-extrabold text-white">Технології</span>
+        </div>
+        <div class="glass-light flex flex-col items-center rounded-2xl p-3 text-center">
+          <span class="text-2xl sm:text-3xl">📊</span>
+          <span class="mt-1.5 text-[11px] font-bold text-orange-300">Планета 3</span>
+          <span class="text-xs font-extrabold text-white">Презентації</span>
+        </div>
+        <div class="glass-light flex flex-col items-center rounded-2xl p-3 text-center">
+          <span class="text-2xl sm:text-3xl">📄</span>
+          <span class="mt-1.5 text-[11px] font-bold text-emerald-300">Планета 4</span>
+          <span class="text-xs font-extrabold text-white">Тексти</span>
+        </div>
+        <div class="glass-light col-span-2 flex flex-col items-center rounded-2xl p-3 text-center sm:col-span-1">
+          <span class="text-2xl sm:text-3xl">🎨</span>
+          <span class="mt-1.5 text-[11px] font-bold text-pink-300">Планета 5</span>
+          <span class="text-xs font-extrabold text-white">Графіка</span>
+        </div>
+      </div>
+
+      <!-- Registration Form Card -->
+      <div class="glass mt-6 w-full max-w-md rounded-3xl p-5 sm:p-7">
+        <div class="mb-4 text-center">
+          <h2 class="font-display text-xl font-extrabold text-white">Бортовий журнал пілота</h2>
+          <p class="mt-1 text-xs text-slate-300">16 завдань • 5 планет • 35 хвилин на подорож</p>
+        </div>
+
+        <form id="startForm" class="flex flex-col gap-4">
+          <div>
+            <label for="studentName" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-cyan-300">Прізвище та ім'я</label>
+            <input id="studentName" type="text" required placeholder="Наприклад: Коваленко Максим"
+              class="w-full rounded-2xl border border-white/15 bg-slate-900/80 px-4 py-3 text-base font-semibold text-white placeholder-slate-400 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30" />
+          </div>
+
+          <div>
+            <label for="studentClass" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-violet-300">Клас</label>
+            <input id="studentClass" type="text" required placeholder="Наприклад: 6-А"
+              class="w-full rounded-2xl border border-white/15 bg-slate-900/80 px-4 py-3 text-base font-semibold text-white placeholder-slate-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-400/30" />
+          </div>
+
+          <button type="submit"
+            class="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 via-cyan-500 to-emerald-500 px-6 py-4 font-display text-lg font-black text-white shadow-lg shadow-cyan-500/25 transition hover:brightness-110 active:scale-[0.98]">
+            <span>Почати експедицію</span>
+            <span>🚀</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- How to Play Tip -->
+      <div class="mt-5 flex max-w-md items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-xs text-slate-300">
+        <span class="text-xl">📱</span>
+        <span>На смартфоні зручно грати двома способами: <b>перетягувати картку</b> або <b>натиснути на картку → натиснути на кошик</b>!</span>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PLANET MAP SCREEN ==================== -->
+    <section id="screenMap" class="fade-in hidden w-full flex-col gap-5 pb-8">
+      <div class="text-center">
+        <h2 class="font-display text-2xl font-black text-white sm:text-3xl">Карта Кіберсвіту 🌌</h2>
+        <p id="mapGreeting" class="mt-1 text-sm text-cyan-200/90">Обирай планету та продовжуй місію!</p>
+      </div>
+
+      <div id="planetsGrid" class="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. GAMEPLAY SCREEN ==================== -->
+    <section id="screenGame" class="fade-in hidden w-full flex-col gap-4 pb-10">
+      <!-- Task Header Banner -->
+      <div id="taskBanner" class="glass flex flex-col gap-2 rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="taskPlanetBadge" class="inline-flex items-center gap-1.5 rounded-full bg-violet-500/20 px-3 py-1 text-xs font-extrabold text-violet-200 border border-violet-400/30">
+            💻 Планета 1
+          </span>
+          <span id="taskProgressCounter" class="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-slate-200">
+            0 / 8
+          </span>
+        </div>
+        <h2 id="taskTitle" class="font-display text-lg font-black text-white sm:text-2xl">Назва завдання</h2>
+        <p id="taskInstruction" class="text-xs font-medium text-cyan-100/90 sm:text-sm">Інструкція до завдання</p>
+      </div>
+
+      <!-- Mobile Tap Helper Indicator -->
+      <div id="selectedIndicator" class="hidden items-center justify-between gap-2 rounded-2xl border border-orange-400/50 bg-orange-500/15 px-4 py-2.5 text-xs font-bold text-orange-200 sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span>👆</span>
+          <span>Обрано: <b id="selectedCardText" class="text-white"></b> — натисни на потрібний кошик нижче!</span>
+        </div>
+        <button id="btnCancelSelect" type="button" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-white hover:bg-white/20">Скасувати</button>
+      </div>
+
+      <!-- Cards Pool (Source Area) -->
+      <div class="glass-light rounded-3xl p-4">
+        <div class="mb-2.5 flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">📦 Картки для розміщення</span>
+          <span id="remainingCount" class="text-xs font-bold text-cyan-300">Залишилось: 8</span>
+        </div>
+        <div id="cardsPool" class="flex flex-wrap gap-2.5 sm:gap-3 min-h-[64px]">
+          <!-- Cards populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Drop Zones Container (Buckets / Slots / Sequence) -->
+      <div id="dropZonesContainer" class="grid w-full gap-3 sm:gap-4">
+        <!-- Drop zones populated dynamically -->
+      </div>
+
+      <!-- Task Complete Banner (appears when all cards placed) -->
+      <div id="taskCompletePanel" class="glass hidden flex-col items-center justify-between gap-3 rounded-3xl border-2 border-emerald-400/50 bg-emerald-950/50 p-5 text-center sm:flex-row sm:text-left">
+        <div class="flex items-center gap-3">
+          <span class="text-4xl">🎉</span>
+          <div>
+            <h3 class="font-display text-xl font-black text-emerald-300">Чудова робота! Завдання виконано!</h3>
+            <p id="taskCompleteSub" class="text-xs text-emerald-100/90 sm:text-sm">Усі елементи на своїх місцях. Рухаємось далі!</p>
+          </div>
+        </div>
+        <button id="btnNextTask" type="button"
+          class="w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-3.5 font-display text-base font-black text-white shadow-lg shadow-emerald-500/25 transition hover:brightness-110 active:scale-95 sm:w-auto">
+          Наступне завдання →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FINAL RESULTS SCREEN ==================== -->
+    <section id="screenFinal" class="fade-in hidden mx-auto w-full max-w-3xl flex-col items-center py-4 sm:py-6">
+      <div class="float-slow mb-3 flex h-24 w-24 items-center justify-center rounded-full border-2 border-amber-400/60 bg-gradient-to-br from-amber-500/40 via-orange-500/40 to-violet-600/40 text-6xl shadow-2xl shadow-amber-500/25">
+        🏆
+      </div>
+
+      <h2 id="finalHeading" class="font-display bg-gradient-to-r from-amber-200 via-orange-300 to-emerald-300 bg-clip-text text-center text-3xl font-black text-transparent sm:text-4xl">
+        Експедицію завершено!
+      </h2>
+      <p id="finalStudentInfo" class="mt-2 text-center text-base font-bold text-white sm:text-lg">Учень • 6-А</p>
+
+      <!-- Main Score & Grade Card -->
+      <div class="glass mt-5 grid w-full grid-cols-2 gap-3 rounded-3xl p-5 sm:grid-cols-4 sm:gap-4 sm:p-6">
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-500/10 p-3 text-center">
+          <span class="text-xs font-bold uppercase text-amber-200">Оцінка</span>
+          <span id="finalGrade" class="font-display mt-1 text-3xl font-black text-amber-300 sm:text-4xl">12</span>
+          <span class="text-[11px] text-amber-100/80">із 12 балів</span>
+        </div>
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-3 text-center">
+          <span class="text-xs font-bold uppercase text-emerald-200">Бали</span>
+          <span id="finalScore" class="font-display mt-1 text-3xl font-black text-emerald-300 sm:text-4xl">0</span>
+          <span class="text-[11px] text-emerald-100/80">набрано</span>
+        </div>
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-orange-400/30 bg-orange-500/10 p-3 text-center">
+          <span class="text-xs font-bold uppercase text-orange-200">Макс. комбо</span>
+          <span id="finalMaxCombo" class="font-display mt-1 text-3xl font-black text-orange-300 sm:text-4xl">x1</span>
+          <span class="text-[11px] text-orange-100/80">підряд 🔥</span>
+        </div>
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 p-3 text-center">
+          <span class="text-xs font-bold uppercase text-cyan-200">Час</span>
+          <span id="finalTime" class="font-display mt-1 text-2xl font-black text-cyan-300 sm:text-3xl">00:00</span>
+          <span class="text-[11px] text-cyan-100/80">із 35:00</span>
+        </div>
+      </div>
+
+      <!-- Accuracy Bar -->
+      <div class="glass-light mt-4 w-full rounded-2xl p-4">
+        <div class="mb-2 flex items-center justify-between text-xs font-bold sm:text-sm">
+          <span class="text-slate-200">Точність відповідей</span>
+          <span id="finalAccuracyText" class="text-emerald-300">100%</span>
+        </div>
+        <div class="h-3 w-full overflow-hidden rounded-full bg-slate-800">
+          <div id="finalAccuracyBar" class="h-full rounded-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400 transition-all duration-700" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Topics to Review -->
+      <div class="glass mt-4 w-full rounded-3xl p-5">
+        <h3 class="font-display mb-3 text-lg font-extrabold text-white">📌 Теми для повторення</h3>
+        <div id="finalMistakesList" class="flex flex-col gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Restart Button -->
+      <button id="btnPlayAgain" type="button"
+        class="mt-6 flex w-full max-w-sm items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 via-cyan-500 to-orange-500 px-8 py-4 font-display text-lg font-black text-white shadow-xl shadow-violet-600/25 transition hover:brightness-110 active:scale-95">
+        <span>🔄</span>
+        <span>Зіграти ще раз</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- EDUCATIONAL HINT MODAL / TOAST -->
+  <div id="hintModal" class="fixed inset-x-0 bottom-4 z-50 mx-auto hidden w-[calc(100%-24px)] max-w-lg px-1 sm:bottom-6">
+    <div class="rounded-3xl border-2 border-red-400/70 bg-slate-900/95 p-4 shadow-2xl shadow-red-900/50 backdrop-blur-xl sm:p-5">
+      <div class="flex items-start gap-3">
+        <span class="mt-0.5 text-2xl sm:text-3xl">💡</span>
+        <div class="flex-1">
+          <h4 class="font-display text-sm font-black text-red-300 sm:text-base">Ой! Спробуй ще раз!</h4>
+          <p id="hintText" class="mt-1 text-xs font-medium leading-relaxed text-slate-100 sm:text-sm"></p>
+        </div>
+      </div>
+      <div class="mt-3 flex justify-end">
+        <button id="btnCloseHint" type="button" class="rounded-xl bg-gradient-to-r from-red-500 to-orange-500 px-5 py-2 text-xs font-extrabold text-white shadow transition hover:brightness-110 active:scale-95 sm:text-sm">
+          Зрозуміло
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. SOUND ENGINE (Web Audio API) — No external audio files needed
+     *************************************************************************/
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(volume, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      },
+      success(combo = 1) {
+        const boost = Math.min(combo * 30, 180);
+        this.playTone(523 + boost, 0.12, 'triangle', 0.14, 0);
+        this.playTone(659 + boost, 0.18, 'triangle', 0.15, 0.08);
+      },
+      error() {
+        this.playTone(220, 0.16, 'sawtooth', 0.1, 0);
+        this.playTone(175, 0.22, 'sawtooth', 0.1, 0.12);
+      },
+      levelUp() {
+        [523, 659, 784, 1046].forEach((f, i) => {
+          this.playTone(f, 0.22, 'triangle', 0.15, i * 0.09);
+        });
+      },
+      victory() {
+        [523, 659, 784, 659, 784, 1046].forEach((f, i) => {
+          this.playTone(f, 0.28, 'triangle', 0.16, i * 0.11);
+        });
+      },
+      click() {
+        this.playTone(440, 0.05, 'sine', 0.06, 0);
+      }
+    };
+
+    /*************************************************************************
+     * 2. BACKGROUND STARFIELD ANIMATION
+     *************************************************************************/
+    (function initStars() {
+      const canvas = document.getElementById('starsCanvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let w, h;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        stars = [];
+        const count = Math.min(Math.floor((w * h) / 9000), 120);
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.8 + 0.4,
+            alpha: Math.random() * 0.7 + 0.2,
+            speed: Math.random() * 0.015 + 0.005,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          const a = s.alpha * (0.65 + 0.35 * Math.sin(t * s.speed * 0.06 + s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(226, 232, 240, ${a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(draw);
+    })();
+
+    /*************************************************************************
+     * 3. CONFETTI ANIMATION FOR VICTORY
+     *************************************************************************/
+    let confettiActive = false;
+    function startConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      confettiActive = true;
+      const colors = ['#7C3AED', '#06B6D4', '#F97316', '#10B981', '#FACC15', '#EC4899'];
+      const pieces = Array.from({ length: 140 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 10 + 5,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.5 + 2,
+        vx: Math.random() * 2 - 1,
+        rot: Math.random() * 360,
+        vrot: Math.random() * 8 - 4
+      }));
+
+      function frame() {
+        if (!confettiActive) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          return;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vrot;
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function stopConfetti() {
+      confettiActive = false;
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    /*************************************************************************
+     * 4. GAME DATA: 5 PLANETS, 16 INTERACTIVE TASKS
+     *************************************************************************/
+    const GAME_DATA = [
+      {
+        id: 1,
+        name: 'Цифрові пристрої',
+        icon: '💻',
+        color: 'from-violet-600 to-indigo-600',
+        border: 'border-violet-400/50',
+        badge: 'bg-violet-500/20 text-violet-200 border-violet-400/40',
+        description: 'Будова ПК, введення/виведення, види пам’яті',
+        tasks: [
+          {
+            id: '1.1',
+            title: 'Завдання 1.1: Сортування пристроїв',
+            instruction: 'Розподіли пристрої комп’ютера у 3 кошики: введення, виведення або зберігання інформації.',
+            type: 'buckets',
+            zones: [
+              { id: 'in', title: '⌨️ Введення', subtitle: 'Передають дані в ПК', color: 'border-violet-400/40 bg-violet-500/10' },
+              { id: 'out', title: '🖥️ Виведення', subtitle: 'Показують результат', color: 'border-cyan-400/40 bg-cyan-500/10' },
+              { id: 'store', title: '💾 Зберігання', subtitle: 'Накопичують файли', color: 'border-emerald-400/40 bg-emerald-500/10' }
+            ],
+            cards: [
+              { text: '⌨️ Клавіатура', target: 'in', hint: 'Клавіатура передає символи від людини в комп’ютер — це пристрій введення.' },
+              { text: '🎤 Мікрофон', target: 'in', hint: 'Мікрофон перетворює голос у цифровий сигнал і подає його в ПК — це введення.' },
+              { text: '📠 Сканер', target: 'in', hint: 'Сканер переносить паперовий документ у комп’ютер — це пристрій введення.' },
+              { text: '🖥️ Монітор', target: 'out', hint: 'Монітор показує зображення для користувача — це пристрій виведення.' },
+              { text: '🖨️ Принтер', target: 'out', hint: 'Принтер друкує інформацію на папері — це виведення.' },
+              { text: '🎧 Навушники', target: 'out', hint: 'Навушники відтворюють звук з комп’ютера — це пристрій виведення.' },
+              { text: '💽 SSD-диск', target: 'store', hint: 'SSD-диск довгостроково зберігає операційну систему і файли.' },
+              { text: '🔌 Флешка', target: 'store', hint: 'USB-флешка призначена для зберігання та перенесення файлів.' }
+            ]
+          },
+          {
+            id: '1.2',
+            title: 'Завдання 1.2: Види пам’яті',
+            instruction: 'Встанови відповідність між видом пам’яті та її характеристиками (по 2 картки на кожен вид).',
+            type: 'buckets',
+            zones: [
+              { id: 'ram', title: '⚡ ОЗП (Оперативна)', subtitle: 'RAM', color: 'border-orange-400/40 bg-orange-500/10' },
+              { id: 'rom', title: '🔒 ПЗП (Постійна)', subtitle: 'ROM', color: 'border-violet-400/40 bg-violet-500/10' },
+              { id: 'flash', title: '💾 Флеш-пам’ять', subtitle: 'Зовнішня', color: 'border-cyan-400/40 bg-cyan-500/10' }
+            ],
+            cards: [
+              { text: 'Тимчасова, стирається при вимкненні', target: 'ram', hint: 'Оперативна пам’ять (ОЗП) енергозалежна: після вимкнення ПК дані з неї зникають.' },
+              { text: 'Швидко обмінюється даними з процесором', target: 'ram', hint: 'ОЗП створена для дуже швидкої роботи процесора з поточними програмами.' },
+              { text: 'Зберігає BIOS / програму запуску ПК', target: 'rom', hint: 'ПЗП (постійна пам’ять) зберігає базові інструкції для запуску комп’ютера.' },
+              { text: 'Не змінюється користувачем і не залежить від живлення', target: 'rom', hint: 'Дані у ПЗП записуються виробником і не стираються без електрики.' },
+              { text: 'Портативна, зручна для перенесення файлів', target: 'flash', hint: 'Флеш-пам’ять легка й компактна, ідеальна для перенесення документів.' },
+              { text: 'Використовується в USB-накопичувачах і картах SD', target: 'flash', hint: 'USB-флешки та карти пам’яті працюють на основі флеш-пам’яті.' }
+            ]
+          },
+          {
+            id: '1.3',
+            title: 'Завдання 1.3: Ланцюжок обробки інформації',
+            instruction: 'Розташуй кроки по порядку від 1 до 6: як інформація потрапляє в комп’ютер і обробляється.',
+            type: 'sequence',
+            zones: [
+              { id: '1', title: 'Крок 1', subtitle: 'Початок дії' },
+              { id: '2', title: 'Крок 2', subtitle: 'Введення' },
+              { id: '3', title: 'Крок 3', subtitle: 'Завантаження' },
+              { id: '4', title: 'Крок 4', subtitle: 'Обробка' },
+              { id: '5', title: 'Крок 5', subtitle: 'Виведення' },
+              { id: '6', title: 'Крок 6', subtitle: 'Збереження' }
+            ],
+            cards: [
+              { text: 'Людина натискає клавішу або обирає файл', target: '1', hint: 'Усе починається з дії користувача (крок 1).' },
+              { text: 'Пристрій введення перетворює сигнал у двійковий код', target: '2', hint: 'Комп’ютер розуміє лише нулі та одиниці, тому сигнал спершу кодується (крок 2).' },
+              { text: 'Дані завантажуються в оперативну пам’ять (ОЗП)', target: '3', hint: 'Перед обробкою процесором дані потрапляють в ОЗП (крок 3).' },
+              { text: 'Процесор виконує обчислення та обробку', target: '4', hint: 'Головний «мозок» ПК — процесор — обробляє завантажені дані (крок 4).' },
+              { text: 'Результат передається на пристрій виведення', target: '5', hint: 'Отримавши результат, ПК показує його користувачеві (крок 5).' },
+              { text: 'За потреби файл зберігається на накопичувачі', target: '6', hint: 'Наостанок інформацію можна зберегти на диск чи флешку (крок 6).' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: 'Цифрові технології',
+        icon: '☁️',
+        color: 'from-cyan-600 to-blue-600',
+        border: 'border-cyan-400/50',
+        badge: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/40',
+        description: 'Хмарні сервіси, кібербезпека та Інтернет речей (IoT)',
+        tasks: [
+          {
+            id: '2.1',
+            title: 'Завдання 2.1: Хмарні сервіси vs Локальні програми',
+            instruction: 'Розподіли приклади між хмарними сервісами (працюють через інтернет) та локальними програмами (встановлені на ПК).',
+            type: 'buckets',
+            zones: [
+              { id: 'cloud', title: '☁️ Хмарні сервіси', subtitle: 'Працюють онлайн', color: 'border-cyan-400/40 bg-cyan-500/10' },
+              { id: 'local', title: '🖥️ Локальні програми', subtitle: 'Встановлені на ПК', color: 'border-violet-400/40 bg-violet-500/10' }
+            ],
+            cards: [
+              { text: 'Google Диск', target: 'cloud', hint: 'Google Диск зберігає файли на віддалених серверах в інтернеті — це хмарний сервіс.' },
+              { text: 'Microsoft Word (на ПК)', target: 'local', hint: 'Класичний Microsoft Word встановлюється на жорсткий диск комп’ютера — це локальна програма.' },
+              { text: 'Google Документи', target: 'cloud', hint: 'Google Документи працюють прямо у браузері та зберігають дані у хмарі.' },
+              { text: 'Paint (на ПК)', target: 'local', hint: 'Paint — стандартна локальна програма для малювання в Windows.' },
+              { text: 'YouTube', target: 'cloud', hint: 'Відео на YouTube зберігаються на серверах і транслюються через інтернет.' },
+              { text: 'Калькулятор Windows', target: 'local', hint: 'Калькулятор працює без інтернету прямо на твоєму комп’ютері.' },
+              { text: 'iCloud / OneDrive', target: 'cloud', hint: 'iCloud та OneDrive — це хмарні сховища файлів.' },
+              { text: 'Блокнот на комп’ютері', target: 'local', hint: 'Блокнот — проста локальна програма, що не потребує інтернету.' }
+            ]
+          },
+          {
+            id: '2.2',
+            title: 'Завдання 2.2: Безпека в цифровому середовищі',
+            instruction: 'Відсортуй дії на безпечні звички та небезпечні загрози в мережі.',
+            type: 'buckets',
+            zones: [
+              { id: 'safe', title: '🛡️ Безпечні дії', subtitle: 'Захищають тебе', color: 'border-emerald-400/40 bg-emerald-500/10' },
+              { id: 'danger', title: '⚠️ Небезпечні (загрози)', subtitle: 'Уникай цього!', color: 'border-red-400/40 bg-red-500/10' }
+            ],
+            cards: [
+              { text: 'Надійний пароль (літери, цифри, символи)', target: 'safe', hint: 'Складний пароль дуже важко підібрати зловмисникам — це безпечно.' },
+              { text: 'Двофакторна автентифікація', target: 'safe', hint: 'Додаткове підтвердження входу надійно захищає твій акаунт.' },
+              { text: 'Перевірка адреси сайту перед входом', target: 'safe', hint: 'Це допомагає не потрапити на підроблений (фішинговий) сайт.' },
+              { text: 'Оновлення антивірусу', target: 'safe', hint: 'Актуальний антивірус вчасно знаходить нові віруси.' },
+              { text: 'Повідомлення про виграш у невідомому чаті', target: 'danger', hint: 'Несподівані «виграші» — класична пастка шахраїв.' },
+              { text: 'Перехід за підозрілим посиланням з листа', target: 'danger', hint: 'За невідомими посиланнями часто ховаються віруси або фішинг.' },
+              { text: 'Передача коду з SMS незнайомцю', target: 'danger', hint: 'Ніколи не повідомляй коди з SMS іншим — це доступ до твого акаунту!' },
+              { text: 'Публікація домашньої адреси в соцмережах', target: 'danger', hint: 'Особисті дані (адресу, телефон) не можна публікувати у відкритому доступі.' }
+            ]
+          },
+          {
+            id: '2.3',
+            title: 'Завдання 2.3: Смарт-пристрої та IoT',
+            instruction: 'Поєднай розумні пристрої Інтернету речей із їхніми основними функціями.',
+            type: 'buckets',
+            zones: [
+              { id: 'watch', title: '⌚ Розумний годинник', subtitle: 'Смарт-аксесуар', color: 'border-violet-400/40 bg-violet-500/10' },
+              { id: 'speaker', title: '🔊 Розумна колонка', subtitle: 'Голосовий помічник', color: 'border-cyan-400/40 bg-cyan-500/10' },
+              { id: 'vacuum', title: '🤖 Робот-пилосос', subtitle: 'Розумний дім', color: 'border-emerald-400/40 bg-emerald-500/10' },
+              { id: 'bulb', title: '💡 Розумна лампочка', subtitle: 'Освітлення IoT', color: 'border-orange-400/40 bg-orange-500/10' }
+            ],
+            cards: [
+              { text: 'Відстежує пульс, кроки та показує сповіщення зі смартфона', target: 'watch', hint: 'Саме розумний годинник носить на руці датчики пульсу і показує сповіщення.' },
+              { text: 'Допомагає шукати загублений телефон', target: 'watch', hint: 'Через розумний годинник можна надіслати звуковий сигнал на смартфон.' },
+              { text: 'Відповідає на голосові команди та вмикає музику', target: 'speaker', hint: 'Розумна колонка має вбудований мікрофон та голосового помічника.' },
+              { text: 'Керує таймерами та нагадуваннями голосом', target: 'speaker', hint: 'Голосовому помічнику в колонці зручно сказати: «Постав таймер на 5 хвилин».' },
+              { text: 'Автоматично прибирає кімнату за розкладом', target: 'vacuum', hint: 'Робот-пилосос самостійно їздить кімнатою та прибирає пил.' },
+              { text: 'Змінює яскравість і колір світла зі смартфона', target: 'bulb', hint: 'Розумна лампочка керується через додаток: можна змінювати колір і яскравість.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: 'Комп’ютерні презентації',
+        icon: '📊',
+        color: 'from-orange-500 to-amber-500',
+        border: 'border-orange-400/50',
+        badge: 'bg-orange-500/20 text-orange-200 border-orange-400/40',
+        description: 'Етапи створення, дизайн слайдів та анімація',
+        tasks: [
+          {
+            id: '3.1',
+            title: 'Завдання 3.1: Етапи створення презентації',
+            instruction: 'Склади правильну послідовність кроків (від 1 до 6) під час підготовки комп’ютерної презентації.',
+            type: 'sequence',
+            zones: [
+              { id: '1', title: 'Етап 1', subtitle: 'Ідея' },
+              { id: '2', title: 'Етап 2', subtitle: 'Матеріали' },
+              { id: '3', title: 'Етап 3', subtitle: 'План' },
+              { id: '4', title: 'Етап 4', subtitle: 'Оформлення' },
+              { id: '5', title: 'Етап 5', subtitle: 'Ефекти' },
+              { id: '6', title: 'Етап 6', subtitle: 'Фінал' }
+            ],
+            cards: [
+              { text: 'Визначення мети та аудиторії', target: '1', hint: 'Спочатку треба зрозуміти, навіщо і для кого створюється презентація (етап 1).' },
+              { text: 'Пошук і відбір інформації, зображень', target: '2', hint: 'Далі збираємо тексти, факти й картинки для слайдів (етап 2).' },
+              { text: 'Складання структури (плану слайдів)', target: '3', hint: 'Перед версткою складаємо план, що буде на кожному слайді (етап 3).' },
+              { text: 'Оформлення слайдів у редакторі', target: '4', hint: 'Тепер додаємо текст і фото на слайди в PowerPoint чи Google Презентаціях (етап 4).' },
+              { text: 'Додавання переходів та анімації', target: '5', hint: 'Після заповнення слайдів налаштовуємо плавні переходи та анімацію (етап 5).' },
+              { text: 'Перевірка, репетиція та показ', target: '6', hint: 'Останній етап — перевірити помилки та відрепетирувати виступ (етап 6).' }
+            ]
+          },
+          {
+            id: '3.2',
+            title: 'Завдання 3.2: Правила дизайну слайдів',
+            instruction: 'Розподіли поради на «Вдалий дизайн» та «Поганий дизайн» слайда.',
+            type: 'buckets',
+            zones: [
+              { id: 'good', title: '✅ Вдалий дизайн', subtitle: 'Приємно читати', color: 'border-emerald-400/40 bg-emerald-500/10' },
+              { id: 'bad', title: '❌ Поганий дизайн', subtitle: 'Ускладнює сприйняття', color: 'border-red-400/40 bg-red-500/10' }
+            ],
+            cards: [
+              { text: 'Контрастний текст і фон', target: 'good', hint: 'Темний текст на світлому фоні (або навпаки) легко читати з останніх парт.' },
+              { text: 'Єдиний стиль шрифтів і кольорів', target: 'good', hint: 'Однакова палітра та 1–2 шрифти роблять презентацію професійною.' },
+              { text: 'Короткі тези (6×6)', target: 'good', hint: 'Правило 6×6: короткі рядки допомагають аудиторії швидко зрозуміти головне.' },
+              { text: 'Якісні тематичні зображення', target: 'good', hint: 'Чіткі зображення без водяних знаків підсилюють зміст слайда.' },
+              { text: 'Суцільний дрібний текст на весь слайд', target: 'bad', hint: 'Ніхто не встигне прочитати «стіну» дрібного тексту на слайді.' },
+              { text: 'Кислотний фон і яскравий текст', target: 'bad', hint: 'Надто яскраві кольори втомлюють очі глядачів.' },
+              { text: '5 різних шрифтів на одному слайді', target: 'bad', hint: 'Забагато шрифтів створюють візуальний хаос.' },
+              { text: 'Багато зайвої анімації на кожному слові', target: 'bad', hint: 'Зайві ефекти відволікають увагу від суті виступу.' }
+            ]
+          },
+          {
+            id: '3.3',
+            title: 'Завдання 3.3: Анімація та переходи',
+            instruction: 'Зістав тип анімації або переходу із тим, що відбувається на слайді.',
+            type: 'buckets',
+            zones: [
+              { id: 'enter', title: '🟢 Вхід', subtitle: 'Поява об’єкта', color: 'border-emerald-400/40 bg-emerald-500/10' },
+              { id: 'emph', title: '🟡 Виділення', subtitle: 'Акцент на об’єкті', color: 'border-amber-400/40 bg-amber-500/10' },
+              { id: 'exit', title: '🔴 Вихід', subtitle: 'Зникнення об’єкта', color: 'border-red-400/40 bg-red-500/10' },
+              { id: 'trans', title: '🔄 Перехід', subtitle: 'Між слайдами', color: 'border-cyan-400/40 bg-cyan-500/10' }
+            ],
+            cards: [
+              { text: 'Плавна поява заголовка на початку слайда', target: 'enter', hint: 'Об’єкта не було, і він з’явився — це анімація входу.' },
+              { text: 'Вилітання списку зліва', target: 'enter', hint: 'Вилітання елемента на слайд — це теж ефект входу.' },
+              { text: 'Обертання або зміна кольору важливої іконки для акценту', target: 'emph', hint: 'Зміна кольору чи обертання на місці привертає увагу — це виділення.' },
+              { text: 'Пульсація кнопки чи ключового слова', target: 'emph', hint: 'Пульсація акцентує увагу глядача, не прибираючи об’єкт — це виділення.' },
+              { text: 'Зникнення картинки після її обговорення', target: 'exit', hint: 'Коли об’єкт зникає зі слайда — це анімація виходу.' },
+              { text: 'Ефект перегортання сторінки при зміні слайда', target: 'trans', hint: 'Ефект зміни одного слайда на інший називається переходом між слайдами.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: 'Текстові документи',
+        icon: '📄',
+        color: 'from-emerald-600 to-teal-500',
+        border: 'border-emerald-400/50',
+        badge: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+        description: 'Об’єкти, редагування, форматування, таблиці',
+        tasks: [
+          {
+            id: '4.1',
+            title: 'Завдання 4.1: Об’єкти текстового документа',
+            instruction: 'Розташуй об’єкти від НАЙМЕНШОГО (1) до НАЙБІЛЬШОГО (6).',
+            type: 'sequence',
+            zones: [
+              { id: '1', title: '1. Найменший', subtitle: 'Одиничний знак' },
+              { id: '2', title: '2', subtitle: 'Кілька символів' },
+              { id: '3', title: '3', subtitle: 'По горизонталі' },
+              { id: '4', title: '4', subtitle: 'До Enter' },
+              { id: '5', title: '5', subtitle: 'Цілий аркуш' },
+              { id: '6', title: '6. Найбільший', subtitle: 'Увесь файл' }
+            ],
+            cards: [
+              { text: 'Символ', target: '1', hint: 'Символ (літера, цифра, пробіл) — найменший об’єкт тексту.' },
+              { text: 'Слово', target: '2', hint: 'Слово складається із символів (позиція 2).' },
+              { text: 'Рядок', target: '3', hint: 'Рядок об’єднує кілька слів по ширині сторінки (позиція 3).' },
+              { text: 'Абзац', target: '4', hint: 'Абзац містить одне або кілька речень і завершується Enter (позиція 4).' },
+              { text: 'Сторінка', target: '5', hint: 'Сторінка об’єднує абзаци на одному аркуші (позиція 5).' },
+              { text: 'Документ', target: '6', hint: 'Документ — це найбільший об’єкт, що містить усі сторінки.' }
+            ]
+          },
+          {
+            id: '4.2',
+            title: 'Завдання 4.2: Редагування vs Форматування',
+            instruction: 'Розділи дії на «Редагування тексту» (зміна змісту) та «Форматування» (зміна вигляду).',
+            type: 'buckets',
+            zones: [
+              { id: 'edit', title: '✏️ Редагування', subtitle: 'Змінюємо зміст', color: 'border-cyan-400/40 bg-cyan-500/10' },
+              { id: 'format', title: '🎨 Форматування', subtitle: 'Змінюємо вигляд', color: 'border-violet-400/40 bg-violet-500/10' }
+            ],
+            cards: [
+              { text: 'Виправлення помилок', target: 'edit', hint: 'Виправлення літер змінює сам зміст тексту — це редагування.' },
+              { text: 'Видалення зайвого слова', target: 'edit', hint: 'Видалення змінює вміст речення — це редагування.' },
+              { text: 'Вставка пропущеного речення', target: 'edit', hint: 'Додавання нового тексту — це редагування.' },
+              { text: 'Копіювання та переміщення фрагмента', target: 'edit', hint: 'Операції зі змістом і порядком фрагментів — це редагування.' },
+              { text: 'Зміна шрифту та розміру літер', target: 'format', hint: 'Зміна шрифту не змінює слова, лише їх вигляд — це форматування.' },
+              { text: 'Вибір кольору тексту', target: 'format', hint: 'Колір літер — це зовнішнє оформлення, тобто форматування.' },
+              { text: 'Вирівнювання по центру', target: 'format', hint: 'Вирівнювання абзацу змінює вигляд сторінки — це форматування.' },
+              { text: 'Напівжирне або курсивне накреслення', target: 'format', hint: 'Жирний чи курсивний стиль — це форматування символів.' }
+            ]
+          },
+          {
+            id: '4.3',
+            title: 'Завдання 4.3: Панель інструментів',
+            instruction: 'Поєднай інструменти текстового редактора з описом їхньої дії.',
+            type: 'buckets',
+            zones: [
+              { id: 'justify', title: '≡ Вирівнювання по ширині', subtitle: 'Абзац', color: 'border-violet-400/40 bg-violet-500/10' },
+              { id: 'spacing', title: '↕ Міжрядковий інтервал', subtitle: 'Рядки', color: 'border-cyan-400/40 bg-cyan-500/10' },
+              { id: 'bullets', title: '• Маркований список', subtitle: 'Перелік', color: 'border-emerald-400/40 bg-emerald-500/10' },
+              { id: 'orient', title: '📄 Орієнтація сторінки', subtitle: 'Макет', color: 'border-orange-400/40 bg-orange-500/10' }
+            ],
+            cards: [
+              { text: 'Робить краї абзацу рівними з обох боків', target: 'justify', hint: 'Вирівнювання по ширині розрівнює і лівий, і правий край тексту.' },
+              { text: 'Збільшує або зменшує відстань між рядками', target: 'spacing', hint: 'Саме міжрядковий інтервал задає проміжок по вертикалі між рядками.' },
+              { text: 'Робить документ більш зручним для читання', target: 'spacing', hint: 'Правильний інтервал (наприклад, 1.15 або 1.5) значно полегшує читання.' },
+              { text: 'Додає крапки або значки перед пунктами', target: 'bullets', hint: 'Маркери (•, –, ✓) ставляться перед елементами маркованого списку.' },
+              { text: 'Зручно для переліку, де порядок не важливий', target: 'bullets', hint: 'Коли нумерація 1, 2, 3 не потрібна, використовують маркований список.' },
+              { text: 'Перемикає аркуш між книжковою та альбомною', target: 'orient', hint: 'Орієнтація сторінки буває книжковою (вертикальною) або альбомною (горизонтальною).' }
+            ]
+          },
+          {
+            id: '4.4',
+            title: 'Завдання 4.4: Таблиці та зображення в тексті',
+            instruction: 'Розподіли поняття на «Елементи таблиці» та «Обтікання текстом зображення».',
+            type: 'buckets',
+            zones: [
+              { id: 'table', title: '🧮 Елементи таблиці', subtitle: 'Сітка даних', color: 'border-emerald-400/40 bg-emerald-500/10' },
+              { id: 'wrap', title: '🖼️ Обтікання текстом', subtitle: 'Розміщення картинки', color: 'border-orange-400/40 bg-orange-500/10' }
+            ],
+            cards: [
+              { text: 'Рядок (горизонтальна лінія)', target: 'table', hint: 'Таблиця складається з горизонтальних рядків.' },
+              { text: 'Стовпець (вертикальна лінія)', target: 'table', hint: 'Вертикальні смуги в таблиці називаються стовпцями.' },
+              { text: 'Комірка (перетин рядка і стовпця)', target: 'table', hint: 'Клітинка на перетині рядка і стовпця — це комірка таблиці.' },
+              { text: 'Межі та заливка таблиці', target: 'table', hint: 'Для оформлення таблиці змінюють її межі та заливку комірок.' },
+              { text: 'Текст навколо картинки (Квадрат)', target: 'wrap', hint: 'Режим «Квадрат» дозволяє тексту огинати зображення з боків.' },
+              { text: 'Картинка позаду тексту', target: 'wrap', hint: 'Це варіант обтікання, коли текст можна писати поверх зображення.' },
+              { text: 'Картинка перед текстом', target: 'wrap', hint: 'Це режим розміщення, коли зображення перекриває текст.' },
+              { text: 'У ряд з текстом', target: 'wrap', hint: 'Картинка поводиться як велика літера прямо в рядку.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        name: 'Графічні зображення',
+        icon: '🎨',
+        color: 'from-pink-600 to-purple-600',
+        border: 'border-pink-400/50',
+        badge: 'bg-pink-500/20 text-pink-200 border-pink-400/40',
+        description: 'Растрова/векторна графіка, формати JPG, PNG, SVG, GIF',
+        tasks: [
+          {
+            id: '5.1',
+            title: 'Завдання 5.1: Растрова vs Векторна графіка',
+            instruction: 'Перетягни властивості у відповідні кошики: растрова чи векторна графіка.',
+            type: 'buckets',
+            zones: [
+              { id: 'raster', title: '🖼️ Растрова графіка', subtitle: 'Сітка пікселів', color: 'border-pink-400/40 bg-pink-500/10' },
+              { id: 'vector', title: '📐 Векторна графіка', subtitle: 'Формули і фігури', color: 'border-cyan-400/40 bg-cyan-500/10' }
+            ],
+            cards: [
+              { text: 'Складається з пікселів', target: 'raster', hint: 'Растрове зображення — це мозаїка з дрібних кольорових точок (пікселів).' },
+              { text: 'Втрачає якість при збільшенні', target: 'raster', hint: 'При сильному масштабуванні растрової картинки видно «квадратики».' },
+              { text: 'Ідеально для фотографій', target: 'raster', hint: 'Фотографії з мільйонами відтінків зберігають у растровому вигляді.' },
+              { text: 'Формати JPG, PNG, GIF', target: 'raster', hint: 'JPG, PNG та GIF — найпопулярніші растрові формати.' },
+              { text: 'Складається з геометричних фігур і формул', target: 'vector', hint: 'Векторне зображення описується математичними лініями та фігурами.' },
+              { text: 'Масштабується без втрати якості', target: 'vector', hint: 'Векторний логотип буде чітким і на іконці, і на величезному білборді.' },
+              { text: 'Ідеально для логотипів і схем', target: 'vector', hint: 'Схеми, креслення та іконки найкраще робити векторними.' },
+              { text: 'Формат SVG', target: 'vector', hint: 'SVG (Scalable Vector Graphics) — відомий формат векторної графіки.' }
+            ]
+          },
+          {
+            id: '5.2',
+            title: 'Завдання 5.2: Формати графічних файлів',
+            instruction: 'Розсортуй особливості за чотирма популярними форматами: JPG, PNG, SVG, GIF.',
+            type: 'buckets',
+            zones: [
+              { id: 'jpg', title: 'JPG', subtitle: 'Фотографії', color: 'border-orange-400/40 bg-orange-500/10' },
+              { id: 'png', title: 'PNG', subtitle: 'Прозорість', color: 'border-emerald-400/40 bg-emerald-500/10' },
+              { id: 'svg', title: 'SVG', subtitle: 'Вектор', color: 'border-cyan-400/40 bg-cyan-500/10' },
+              { id: 'gif', title: 'GIF', subtitle: 'Анімація', color: 'border-violet-400/40 bg-violet-500/10' }
+            ],
+            cards: [
+              { text: 'Найкраще для фотографій (малий розмір)', target: 'jpg', hint: 'JPG добре стискає фотографії, зменшуючи розмір файлу.' },
+              { text: 'Не підтримує прозорість', target: 'jpg', hint: 'Згадай: формат PNG підтримує прозорий фон, а JPG — ні.' },
+              { text: 'Підтримує прозорий фон', target: 'png', hint: 'PNG ідеальний для стікерів і логотипів на прозорому фоні.' },
+              { text: 'Якість без втрат (іконки, скріншоти)', target: 'png', hint: 'PNG зберігає чіткість кожної лінії без спотворень.' },
+              { text: 'Векторний формат для браузерів', target: 'svg', hint: 'SVG чудово підтримується сучасними вебсайтами та браузерами.' },
+              { text: 'Масштабується до будь-якого розміру без пікселів', target: 'svg', hint: 'Як векторний формат, SVG ніколи не розмивається при збільшенні.' },
+              { text: 'Підтримує коротку анімацію', target: 'gif', hint: 'Анімовані «гіфки» створюються саме у форматі GIF.' },
+              { text: 'Обмежена палітра до 256 кольорів', target: 'gif', hint: 'Формат GIF використовує максимум 256 кольорів у палітрі.' }
+            ]
+          },
+          {
+            id: '5.3',
+            title: 'Завдання 5.3: Інструменти графічного редактора',
+            instruction: 'Поєднай інструменти графічного редактора з результатами їхньої роботи.',
+            type: 'buckets',
+            zones: [
+              { id: 'fill', title: '🪣 Заливка', subtitle: 'Фарбування області', color: 'border-orange-400/40 bg-orange-500/10' },
+              { id: 'brush', title: '🖌️ Пензель / Олівець', subtitle: 'Ручне малювання', color: 'border-violet-400/40 bg-violet-500/10' },
+              { id: 'shapes', title: '⬟ Фігури', subtitle: 'Геометрія', color: 'border-cyan-400/40 bg-cyan-500/10' },
+              { id: 'picker', title: '💧 Піпетка / Ластик', subtitle: 'Допоміжні', color: 'border-emerald-400/40 bg-emerald-500/10' }
+            ],
+            cards: [
+              { text: 'Зафарбовує замкнену область одним кольором', target: 'fill', hint: 'Заливка («відерце») миттєво фарбує всю замкнену область.' },
+              { text: 'Малює довільні лінії та штрихи', target: 'brush', hint: 'Пензель і олівець дозволяють малювати так само, як на папері.' },
+              { text: 'Створює рівні кола, прямокутники і зірки', target: 'shapes', hint: 'Інструмент «Фігури» дає готові рівні геометричні форми.' },
+              { text: 'Дозволяє швидко створити акуратний контур', target: 'shapes', hint: 'Фігури допомагають швидко накреслити рівні рамки та контури.' },
+              { text: 'Копіює колір з будь-якої точки зображення', target: 'picker', hint: 'Піпетка бере точний зразок кольору з малюнка.' },
+              { text: 'Витирає зайві частини малюнка', target: 'picker', hint: 'Ластик (гумка) прибирає непотрібні лінії або плями.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const TOTAL_TASKS = GAME_DATA.reduce((sum, p) => sum + p.tasks.length, 0);
+    const INITIAL_SECONDS = 35 * 60; // 35:00
+
+    /*************************************************************************
+     * 5. GAME STATE
+     *************************************************************************/
+    let state = {
+      studentName: '',
+      studentClass: '',
+      secondsLeft: INITIAL_SECONDS,
+      timerInterval: null,
+      score: 0,
+      combo: 0,
+      maxCombo: 1,
+      correctAttempts: 0,
+      wrongAttempts: 0,
+      completedTaskIds: new Set(),
+      mistakesByTask: {}, // { "1.1": { planet: "...", title: "...", count: 2 } }
+      currentPlanetIdx: 0,
+      currentTaskIdx: 0,
+      selectedCardEl: null,
+      selectedCardData: null,
+      gameFinished: false
+    };
+
+    // DOM References
+    const screens = {
+      start: document.getElementById('screenStart'),
+      map: document.getElementById('screenMap'),
+      game: document.getElementById('screenGame'),
+      final: document.getElementById('screenFinal')
+    };
+
+    const header = document.getElementById('gameHeader');
+    const timerText = document.getElementById('timerText');
+    const timerBadge = document.getElementById('timerBadge');
+    const scoreText = document.getElementById('scoreText');
+    const comboBadge = document.getElementById('comboBadge');
+    const comboText = document.getElementById('comboText');
+    const headerLevelLabel = document.getElementById('headerLevelLabel');
+    const headerTaskLabel = document.getElementById('headerTaskLabel');
+    const globalProgressBar = document.getElementById('globalProgressBar');
+    const btnMute = document.getElementById('btnMute');
+    const btnBackToMap = document.getElementById('btnBackToMap');
+
+    const hintModal = document.getElementById('hintModal');
+    const hintText = document.getElementById('hintText');
+    const btnCloseHint = document.getElementById('btnCloseHint');
+
+    const selectedIndicator = document.getElementById('selectedIndicator');
+    const selectedCardText = document.getElementById('selectedCardText');
+    const btnCancelSelect = document.getElementById('btnCancelSelect');
+
+    /*************************************************************************
+     * 6. SCREEN NAVIGATION & HEADER UPDATES
+     *************************************************************************/
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      screens[name].classList.add('flex');
+      header.classList.toggle('hidden', name === 'start' || name === 'final');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeader() {
+      const planet = GAME_DATA[state.currentPlanetIdx];
+      headerLevelLabel.textContent = `Рівень ${planet.id} з 5`;
+      headerTaskLabel.textContent = `Завдання ${state.currentTaskIdx + 1} з ${planet.tasks.length}`;
+      scoreText.textContent = state.score;
+
+      if (state.combo >= 2) {
+        comboBadge.classList.remove('hidden');
+        comboBadge.classList.add('flex');
+        comboText.textContent = `x${state.combo}`;
+      } else {
+        comboBadge.classList.add('hidden');
+        comboBadge.classList.remove('flex');
+      }
+
+      const pct = Math.round((state.completedTaskIds.size / TOTAL_TASKS) * 100);
+      globalProgressBar.style.width = `${pct}%`;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      timerText.textContent = formatTime(state.secondsLeft);
+      state.timerInterval = setInterval(() => {
+        if (state.gameFinished) return;
+        state.secondsLeft--;
+        timerText.textContent = formatTime(Math.max(0, state.secondsLeft));
+
+        if (state.secondsLeft <= 300) {
+          timerBadge.classList.remove('border-cyan-400/30', 'bg-cyan-500/10', 'text-cyan-200');
+          timerBadge.classList.add('border-red-400/60', 'bg-red-500/20', 'text-red-300', 'animate-pulse');
+        }
+
+        if (state.secondsLeft <= 0) {
+          clearInterval(state.timerInterval);
+          finishGame(true);
+        }
+      }, 1000);
+    }
+
+    /*************************************************************************
+     * 7. PLANET MAP RENDERING
+     *************************************************************************/
+    function renderMap() {
+      const grid = document.getElementById('planetsGrid');
+      const greeting = document.getElementById('mapGreeting');
+      greeting.textContent = `Пілот: ${state.studentName} (${state.studentClass}) • Пройдено ${state.completedTaskIds.size} із ${TOTAL_TASKS} завдань`;
+      grid.innerHTML = '';
+
+      GAME_DATA.forEach((planet, pIdx) => {
+        const doneCount = planet.tasks.filter(t => state.completedTaskIds.has(t.id)).length;
+        const isComplete = doneCount === planet.tasks.length;
+        const pct = Math.round((doneCount / planet.tasks.length) * 100);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `glass group flex flex-col justify-between rounded-3xl border ${planet.border} p-5 text-left transition hover:-translate-y-1 hover:shadow-2xl active:scale-[0.98]`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${planet.color} text-3xl shadow-lg">
+                ${planet.icon}
+              </div>
+              <span class="rounded-full px-3 py-1 text-xs font-extrabold ${isComplete ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-white/10 text-slate-200'}">
+                ${isComplete ? '✅ Пройдено' : `${doneCount} / ${planet.tasks.length}`}
+              </span>
+            </div>
+            <p class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-300">Планета ${planet.id}</p>
+            <h3 class="font-display mt-0.5 text-xl font-black text-white">${planet.name}</h3>
+            <p class="mt-1.5 text-xs text-slate-300">${planet.description}</p>
+          </div>
+          <div class="mt-4 w-full">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full rounded-full bg-gradient-to-r ${planet.color} transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between text-xs font-bold text-cyan-300">
+              <span>${isComplete ? 'Повторити планету' : doneCount > 0 ? 'Продовжити' : 'Почати місію'}</span>
+              <span class="transition group-hover:translate-x-1">→</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          SoundFX.click();
+          const firstUnfinished = planet.tasks.findIndex(t => !state.completedTaskIds.has(t.id));
+          openTask(pIdx, firstUnfinished >= 0 ? firstUnfinished : 0);
+        });
+
+        grid.appendChild(card);
+      });
+
+      showScreen('map');
+      updateHeader();
+    }
+
+    /*************************************************************************
+     * 8. TASK RENDERING & DRAG/TAP MECHANICS
+     *************************************************************************/
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function clearSelection() {
+      if (state.selectedCardEl) {
+        state.selectedCardEl.classList.remove('selected');
+      }
+      state.selectedCardEl = null;
+      state.selectedCardData = null;
+      selectedIndicator.classList.add('hidden');
+      selectedIndicator.classList.remove('flex');
+      document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('ready-target'));
+    }
+
+    function selectCard(cardEl, cardData) {
+      if (state.selectedCardEl === cardEl) {
+        clearSelection();
+        return;
+      }
+      clearSelection();
+      SoundFX.click();
+      state.selectedCardEl = cardEl;
+      state.selectedCardData = cardData;
+      cardEl.classList.add('selected');
+      selectedCardText.textContent = cardData.text;
+      selectedIndicator.classList.remove('hidden');
+      selectedIndicator.classList.add('flex');
+      document.querySelectorAll('.drop-zone').forEach(z => {
+        if (!z.dataset.locked) z.classList.add('ready-target');
+      });
+    }
+
+    function openTask(planetIdx, taskIdx) {
+      state.currentPlanetIdx = planetIdx;
+      state.currentTaskIdx = taskIdx;
+      clearSelection();
+      hideHint();
+
+      const planet = GAME_DATA[planetIdx];
+      const task = planet.tasks[taskIdx];
+
+      // Update task banner
+      const badge = document.getElementById('taskPlanetBadge');
+      badge.className = `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-extrabold ${planet.badge}`;
+      badge.textContent = `${planet.icon} Планета ${planet.id}: ${planet.name}`;
+
+      document.getElementById('taskTitle').textContent = task.title;
+      document.getElementById('taskInstruction').textContent = task.instruction;
+      document.getElementById('taskCompletePanel').classList.add('hidden');
+      document.getElementById('taskCompletePanel').classList.remove('flex');
+
+      const totalCards = task.cards.length;
+      let placedCount = 0;
+
+      const updateTaskCounters = () => {
+        document.getElementById('taskProgressCounter').textContent = `${placedCount} / ${totalCards}`;
+        document.getElementById('remainingCount').textContent = `Залишилось: ${totalCards - placedCount}`;
+      };
+      updateTaskCounters();
+
+      // Render Cards Pool
+      const pool = document.getElementById('cardsPool');
+      pool.innerHTML = '';
+      const shuffledCards = shuffle(task.cards);
+
+      shuffledCards.forEach((cData, idx) => {
+        const el = document.createElement('div');
+        el.className = 'drag-card rounded-2xl border-2 border-white/15 bg-slate-800/90 px-3.5 py-2.5 text-xs font-bold text-white shadow-md sm:px-4 sm:py-3 sm:text-sm';
+        el.textContent = cData.text;
+        el.draggable = true;
+        el.dataset.cardIdx = idx;
+
+        // 1) Tap-to-Select (best for mobile!)
+        el.addEventListener('click', () => {
+          selectCard(el, cData);
+        });
+
+        // 2) HTML5 Drag & Drop (for PC)
+        el.addEventListener('dragstart', (e) => {
+          selectCard(el, cData);
+          e.dataTransfer.setData('text/plain', String(idx));
+          e.dataTransfer.effectAllowed = 'move';
+        });
+
+        // 3) Touch Drag Support (for smartphones)
+        let touchMoved = false;
+        const ghost = document.getElementById('touchGhost');
+
+        el.addEventListener('touchstart', (e) => {
+          touchMoved = false;
+          const touch = e.touches[0];
+          ghost.textContent = cData.text;
+          ghost.style.left = `${touch.clientX}px`;
+          ghost.style.top = `${touch.clientY}px`;
+        }, { passive: true });
+
+        el.addEventListener('touchmove', (e) => {
+          touchMoved = true;
+          const touch = e.touches[0];
+          ghost.style.display = 'block';
+          ghost.style.left = `${touch.clientX}px`;
+          ghost.style.top = `${touch.clientY}px`;
+
+          document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+          const elemBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+          const zoneBelow = elemBelow ? elemBelow.closest('.drop-zone') : null;
+          if (zoneBelow) zoneBelow.classList.add('drag-over');
+        }, { passive: true });
+
+        el.addEventListener('touchend', (e) => {
+          ghost.style.display = 'none';
+          document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+          if (!touchMoved) return;
+          const touch = e.changedTouches[0];
+          const elemBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+          const zoneBelow = elemBelow ? elemBelow.closest('.drop-zone') : null;
+          if (zoneBelow) {
+            attemptPlace(el, cData, zoneBelow);
+          }
+        });
+
+        pool.appendChild(el);
+      });
+
+      // Render Drop Zones
+      const zonesWrap = document.getElementById('dropZonesContainer');
+      zonesWrap.innerHTML = '';
+
+      if (task.type === 'sequence') {
+        zonesWrap.className = 'grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3';
+      } else if (task.zones.length === 2) {
+        zonesWrap.className = 'grid w-full grid-cols-1 gap-3 sm:grid-cols-2';
+      } else if (task.zones.length === 3) {
+        zonesWrap.className = 'grid w-full grid-cols-1 gap-3 md:grid-cols-3';
+      } else {
+        zonesWrap.className = 'grid w-full grid-cols-1 gap-3 sm:grid-cols-2';
+      }
+
+      task.zones.forEach((zData) => {
+        const zone = document.createElement('div');
+        zone.className = `drop-zone flex min-h-[110px] flex-col rounded-3xl border-2 p-3.5 sm:min-h-[130px] sm:p-4 ${zData.color || 'border-cyan-400/40 bg-slate-900/60'}`;
+        zone.dataset.zoneId = zData.id;
+
+        zone.innerHTML = `
+          <div class="mb-2 flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+            <div>
+              <h3 class="font-display text-sm font-black text-white sm:text-base">${zData.title}</h3>
+              <p class="text-[11px] font-medium text-slate-300">${zData.subtitle || ''}</p>
+            </div>
+            ${task.type === 'sequence' ? '<span class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold text-slate-200">Слот</span>' : ''}
+          </div>
+          <div class="placed-list flex flex-1 flex-wrap content-start gap-2"></div>
+        `;
+
+        // Click to place selected card
+        zone.addEventListener('click', () => {
+          if (state.selectedCardEl && state.selectedCardData) {
+            attemptPlace(state.selectedCardEl, state.selectedCardData, zone);
+          }
+        });
+
+        // HTML5 Drag & Drop target
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('drag-over');
+        });
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          if (state.selectedCardEl && state.selectedCardData) {
+            attemptPlace(state.selectedCardEl, state.selectedCardData, zone);
+          }
+        });
+
+        zonesWrap.appendChild(zone);
+      });
+
+      function attemptPlace(cardEl, cardData, zoneEl) {
+        if (zoneEl.dataset.locked === 'true') return;
+        const targetId = zoneEl.dataset.zoneId;
+
+        if (cardData.target === targetId) {
+          // CORRECT!
+          state.combo++;
+          if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+          state.correctAttempts++;
+          const comboBonus = state.combo >= 2 ? (state.combo - 1) * 5 : 0;
+          state.score += 10 + comboBonus;
+          SoundFX.success(state.combo);
+
+          // Move visual pill into zone
+          const pill = document.createElement('div');
+          pill.className = 'fade-in rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-3 py-2 text-xs font-bold text-emerald-100 sm:text-sm';
+          pill.textContent = `✅ ${cardData.text}`;
+          zoneEl.querySelector('.placed-list').appendChild(pill);
+
+          if (task.type === 'sequence') {
+            zoneEl.dataset.locked = 'true';
+            zoneEl.classList.add('border-emerald-400/60', 'bg-emerald-500/15');
+          }
+
+          zoneEl.classList.add('success-flash');
+          setTimeout(() => zoneEl.classList.remove('success-flash'), 450);
+
+          cardEl.remove();
+          clearSelection();
+          hideHint();
+          placedCount++;
+          updateTaskCounters();
+          updateHeader();
+
+          // Check task completion
+          if (placedCount === totalCards) {
+            state.completedTaskIds.add(task.id);
+            updateHeader();
+            SoundFX.levelUp();
+
+            const completePanel = document.getElementById('taskCompletePanel');
+            const btnNext = document.getElementById('btnNextTask');
+            completePanel.classList.remove('hidden');
+            completePanel.classList.add('flex');
+
+            if (state.completedTaskIds.size >= TOTAL_TASKS) {
+              btnNext.textContent = '🏆 Переглянути результати';
+            } else if (taskIdx + 1 < planet.tasks.length) {
+              btnNext.textContent = 'Наступне завдання →';
+            } else {
+              btnNext.textContent = 'Наступна планета 🚀';
+            }
+
+            completePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        } else {
+          // WRONG!
+          state.combo = 0;
+          state.wrongAttempts++;
+          SoundFX.error();
+
+          // Track mistake topic
+          if (!state.mistakesByTask[task.id]) {
+            state.mistakesByTask[task.id] = {
+              planet: planet.name,
+              icon: planet.icon,
+              title: task.title,
+              count: 0
+            };
+          }
+          state.mistakesByTask[task.id].count++;
+
+          cardEl.classList.add('error-shake');
+          setTimeout(() => cardEl.classList.remove('error-shake'), 500);
+          clearSelection();
+          updateHeader();
+          showHint(cardData.hint || 'Спробуй подумати ще раз і розмістити картку в іншу категорію.');
+        }
+      }
+
+      updateHeader();
+      showScreen('game');
+    }
+
+    function showHint(text) {
+      hintText.textContent = text;
+      hintModal.classList.remove('hidden');
+    }
+
+    function hideHint() {
+      hintModal.classList.add('hidden');
+    }
+
+    /*************************************************************************
+     * 9. FINISH GAME & REPORT
+     *************************************************************************/
+    function finishGame(timeExpired = false) {
+      state.gameFinished = true;
+      clearInterval(state.timerInterval);
+      hideHint();
+
+      const elapsed = INITIAL_SECONDS - Math.max(0, state.secondsLeft);
+      const totalAttempts = state.correctAttempts + state.wrongAttempts;
+      const accuracy = totalAttempts > 0 ? Math.round((state.correctAttempts / totalAttempts) * 100) : 0;
+
+      // Completion factor + accuracy for fair 12-point grade
+      const completionRatio = state.completedTaskIds.size / TOTAL_TASKS;
+      const rawScore12 = (accuracy / 100) * 12 * Math.max(completionRatio, 0.2);
+      const grade = Math.max(1, Math.min(12, Math.round(rawScore12)));
+
+      document.getElementById('finalHeading').textContent = timeExpired
+        ? 'Час експедиції вийшов! ⏱️'
+        : 'Вітаємо! Експедицію завершено! 🎉';
+      document.getElementById('finalStudentInfo').textContent = `${state.studentName} • ${state.studentClass} клас`;
+      document.getElementById('finalGrade').textContent = grade;
+      document.getElementById('finalScore').textContent = state.score;
+      document.getElementById('finalMaxCombo').textContent = `x${state.maxCombo}`;
+      document.getElementById('finalTime').textContent = formatTime(elapsed);
+      document.getElementById('finalAccuracyText').textContent = `${accuracy}% (${state.correctAttempts} з ${totalAttempts})`;
+      document.getElementById('finalAccuracyBar').style.width = `${accuracy}%`;
+
+      const mistakesContainer = document.getElementById('finalMistakesList');
+      mistakesContainer.innerHTML = '';
+      const mistakes = Object.values(state.mistakesByTask);
+
+      if (mistakes.length === 0) {
+        mistakesContainer.innerHTML = `
+          <div class="rounded-2xl border border-emerald-400/40 bg-emerald-500/15 p-4 text-center text-sm font-bold text-emerald-200">
+            🌟 Бездоганно! Жодної помилки за всю експедицію! Ти справжній майстер інформатики!
+          </div>
+        `;
+      } else {
+        mistakes.sort((a, b) => b.count - a.count).forEach(m => {
+          const item = document.createElement('div');
+          item.className = 'flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-slate-800/70 px-4 py-3 text-xs sm:text-sm';
+          item.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">${m.icon}</span>
+              <div>
+                <p class="font-bold text-white">${m.title}</p>
+                <p class="text-[11px] text-slate-300">Планета «${m.planet}»</p>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-red-500/20 px-2.5 py-1 text-xs font-extrabold text-red-300 border border-red-400/30">
+              ${m.count} ${m.count === 1 ? 'помилка' : m.count < 5 ? 'помилки' : 'помилок'}
+            </span>
+          `;
+          mistakesContainer.appendChild(item);
+        });
+      }
+
+      showScreen('final');
+      SoundFX.victory();
+      startConfetti();
+    }
+
+    /*************************************************************************
+     * 10. EVENT LISTENERS
+     *************************************************************************/
+    document.getElementById('startForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      SoundFX.init();
+      SoundFX.levelUp();
+      state.studentName = document.getElementById('studentName').value.trim();
+      state.studentClass = document.getElementById('studentClass').value.trim();
+      state.secondsLeft = INITIAL_SECONDS;
+      state.score = 0;
+      state.combo = 0;
+      state.maxCombo = 1;
+      state.correctAttempts = 0;
+      state.wrongAttempts = 0;
+      state.completedTaskIds.clear();
+      state.mistakesByTask = {};
+      state.gameFinished = false;
+      stopConfetti();
+      startTimer();
+      renderMap();
+    });
+
+    btnBackToMap.addEventListener('click', () => {
+      SoundFX.click();
+      clearSelection();
+      hideHint();
+      renderMap();
+    });
+
+    btnMute.addEventListener('click', () => {
+      SoundFX.muted = !SoundFX.muted;
+      btnMute.textContent = SoundFX.muted ? '🔇' : '🔊';
+    });
+
+    btnCloseHint.addEventListener('click', () => {
+      SoundFX.click();
+      hideHint();
+    });
+
+    btnCancelSelect.addEventListener('click', () => {
+      SoundFX.click();
+      clearSelection();
+    });
+
+    document.getElementById('btnNextTask').addEventListener('click', () => {
+      SoundFX.click();
+      if (state.completedTaskIds.size >= TOTAL_TASKS) {
+        finishGame(false);
+        return;
+      }
+      const planet = GAME_DATA[state.currentPlanetIdx];
+      if (state.currentTaskIdx + 1 < planet.tasks.length) {
+        openTask(state.currentPlanetIdx, state.currentTaskIdx + 1);
+      } else {
+        // Jump to next planet with unfinished tasks
+        const nextP = GAME_DATA.findIndex(p => p.tasks.some(t => !state.completedTaskIds.has(t.id)));
+        if (nextP >= 0) {
+          const nextT = GAME_DATA[nextP].tasks.findIndex(t => !state.completedTaskIds.has(t.id));
+          openTask(nextP, nextT >= 0 ? nextT : 0);
+        } else {
+          renderMap();
+        }
+      }
+    });
+
+    document.getElementById('btnPlayAgain').addEventListener('click', () => {
+      SoundFX.click();
+      stopConfetti();
+      clearInterval(state.timerInterval);
+      timerBadge.classList.remove('border-red-400/60', 'bg-red-500/20', 'text-red-300', 'animate-pulse');
+      timerBadge.classList.add('border-cyan-400/30', 'bg-cyan-500/10', 'text-cyan-200');
+      showScreen('start');
+    });
+  </script>
+</body>
+</html>
